@@ -266,7 +266,7 @@
     .temp-row { display: flex; justify-content: space-around; font-size: 2rem; font-weight: 800; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
     .label-row { display: flex; justify-content: space-around; font-size: 1rem; font-weight: 700; color: rgba(255, 255, 255, 0.75); margin-top: 4px; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
 
-    /* SLIDE HAUTEUR DE NEIGE PAR SECTEUR */
+    /* SLIDE HAUTEUR DE NEIGE, DERNIÈRE CHUTE & ALERTE AVALANCHES */
     .snow-container {
       width: calc(100vw - 30px);
       height: calc(100vh - 95px);
@@ -284,33 +284,105 @@
     .snow-header {
       font-size: 2.3rem;
       font-weight: 800;
-      margin-bottom: 25px;
+      margin-bottom: 22px;
       display: flex;
       align-items: center;
       gap: 15px;
       color: #f8fafc;
       text-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
-    .snow-grid {
+    .snow-top-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
-      flex-grow: 1;
+      flex: 1.35;
+    }
+    .snow-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+      flex: 0.9;
     }
     .snow-card {
       background: rgba(15, 23, 42, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 18px;
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
     }
-    .snow-card h4 { font-size: 1.8rem; font-weight: 800; color: #93c5fd; }
-    .snow-card .alt { font-size: 1rem; color: rgba(255, 255, 255, 0.7); font-weight: 700; }
-    .snow-card .depth { font-size: 3.5rem; font-weight: 900; color: #ffffff; text-shadow: 0 4px 15px rgba(56,189,248,0.5); }
+    .snow-card h4 { font-size: 1.85rem; font-weight: 800; color: #93c5fd; }
+    .snow-card .alt { font-size: 1.05rem; color: rgba(255, 255, 255, 0.72); font-weight: 700; }
+    .snow-card .depth { font-size: 3.8rem; font-weight: 900; color: #ffffff; text-shadow: 0 4px 15px rgba(56,189,248,0.5); }
+
+    .snow-info-card {
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.32);
+    }
+    .snow-info-label {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #bae6fd;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .snow-info-value {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: right;
+    }
+    .avalanche-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+    .avalanche-pill.level-low {
+      background: rgba(46, 204, 113, 0.22);
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.55);
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+    }
+    .avalanche-pill.level-moderate {
+      background: rgba(250, 204, 21, 0.22);
+      color: #fde047;
+      border-color: rgba(253, 224, 71, 0.55);
+      box-shadow: 0 0 20px rgba(253, 224, 71, 0.3);
+    }
+    .avalanche-pill.level-considerable {
+      background: rgba(251, 146, 60, 0.24);
+      color: #fdba74;
+      border-color: rgba(251, 146, 60, 0.6);
+      box-shadow: 0 0 20px rgba(251, 146, 60, 0.35);
+    }
+    .avalanche-pill.level-high,
+    .avalanche-pill.level-very-high {
+      background: rgba(239, 68, 68, 0.25);
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.6);
+      box-shadow: 0 0 20px rgba(248, 113, 113, 0.4);
+    }
     
     .snow-badge {
       display: inline-flex;
@@ -614,42 +686,35 @@
           <i class="fas fa-snowflake" style="color:#38bdf8;"></i> 
           <span id="snow-title-text" class="fade-text">Schneehöhen – St. Anton am Arlberg</span>
         </div>
-        <div class="snow-grid">
+        <div class="snow-top-grid">
           <div class="snow-card">
-            <h4>Valluga</h4>
-            <span class="alt">2 811 m</span>
-            <div class="depth" id="depth-valluga">0 cm</div>
-            <span class="snow-badge no-snow fade-text" id="badge-valluga"><i class="fas fa-times-circle"></i> Kein Schnee</span>
-          </div>
-          <div class="snow-card">
-            <h4>Galzig</h4>
+            <h4 id="lbl-snow-mountain" class="fade-text">Berg (Piste)</h4>
             <span class="alt">2 185 m</span>
-            <div class="depth" id="depth-galzig">0 cm</div>
-            <span class="snow-badge no-snow fade-text" id="badge-galzig"><i class="fas fa-times-circle"></i> Kein Schnee</span>
+            <div class="depth" id="depth-mountain">100 cm</div>
+            <span class="snow-badge no-snow fade-text" id="badge-mountain"><i class="fas fa-times-circle"></i> Kein Schnee</span>
           </div>
           <div class="snow-card">
-            <h4>Gampen</h4>
-            <span class="alt">1 850 m</span>
-            <div class="depth" id="depth-gampen">0 cm</div>
-            <span class="snow-badge no-snow fade-text" id="badge-gampen"><i class="fas fa-times-circle"></i> Kein Schnee</span>
-          </div>
-          <div class="snow-card">
-            <h4>Rendl</h4>
-            <span class="alt">2 030 m</span>
-            <div class="depth" id="depth-rendl">0 cm</div>
-            <span class="snow-badge no-snow fade-text" id="badge-rendl"><i class="fas fa-times-circle"></i> Kein Schnee</span>
-          </div>
-          <div class="snow-card">
-            <h4>Kapall</h4>
-            <span class="alt">2 330 m</span>
-            <div class="depth" id="depth-kapall">0 cm</div>
-            <span class="snow-badge no-snow fade-text" id="badge-kapall"><i class="fas fa-times-circle"></i> Kein Schnee</span>
-          </div>
-          <div class="snow-card">
-            <h4>St. Anton Tal</h4>
+            <h4 id="lbl-snow-valley" class="fade-text">Tal St. Anton (Piste)</h4>
             <span class="alt">1 304 m</span>
-            <div class="depth" id="depth-tal">0 cm</div>
-            <span class="snow-badge no-snow fade-text" id="badge-tal"><i class="fas fa-times-circle"></i> Kein Schnee</span>
+            <div class="depth" id="depth-valley">20 cm</div>
+            <span class="snow-badge no-snow fade-text" id="badge-valley"><i class="fas fa-times-circle"></i> Kein Schnee</span>
+          </div>
+        </div>
+        <div class="snow-bottom-grid">
+          <div class="snow-info-card">
+            <div class="snow-info-label fade-text" id="lbl-last-snowfall">
+              <i class="fas fa-calendar-day" style="color:#38bdf8;"></i> Letzter Schneefall Region
+            </div>
+            <div class="snow-info-value fade-text" id="val-last-snowfall">Do., 26.11.</div>
+          </div>
+          <div class="snow-info-card">
+            <div class="snow-info-label fade-text" id="lbl-avalanche">
+              <i class="fas fa-mountain" style="color:#38bdf8;"></i> Lawinenwarnstufe
+            </div>
+            <div class="avalanche-pill fade-text" id="badge-avalanche">
+              <i class="fas fa-shield-alt"></i>
+              <span id="val-avalanche">keine Information</span>
+            </div>
           </div>
         </div>
       </div>
@@ -775,8 +840,110 @@
     let currentVideoIndex = 0;
     let videoTimeout = null;
 
-    /* HAUTEURS DE NEIGE PAR SECTEUR (CM) */
-    const snowData = { valluga: 0, galzig: 0, gampen: 0, rendl: 0, kapall: 0, tal: 0 };
+    /* HAUTEURS DE NEIGE, DERNIÈRE CHUTE & ALERTE AVALANCHES (BERGFEX) */
+    const snowData = {
+      mountain: 100,
+      valley: 20,
+      lastSnowfall: "Jeu., 26.11.",
+      avalanche: "aucune information"
+    };
+
+    function formatLastSnowfall(rawText, lang) {
+      if (!rawText) return "--";
+      const clean = rawText.trim().replace(/\s+/g, ' ');
+      const map = {
+        'jeu.': { de: 'Do.', fr: 'Jeu.', en: 'Thu.' },
+        'jeu':  { de: 'Do.', fr: 'Jeu.', en: 'Thu.' },
+        'ven.': { de: 'Fr.', fr: 'Ven.', en: 'Fri.' },
+        'ven':  { de: 'Fr.', fr: 'Ven.', en: 'Fri.' },
+        'sam.': { de: 'Sa.', fr: 'Sam.', en: 'Sat.' },
+        'sam':  { de: 'Sa.', fr: 'Sam.', en: 'Sat.' },
+        'dim.': { de: 'So.', fr: 'Dim.', en: 'Sun.' },
+        'dim':  { de: 'So.', fr: 'Dim.', en: 'Sun.' },
+        'lun.': { de: 'Mo.', fr: 'Lun.', en: 'Mon.' },
+        'lun':  { de: 'Mo.', fr: 'Lun.', en: 'Mon.' },
+        'mar.': { de: 'Di.', fr: 'Mar.', en: 'Tue.' },
+        'mar':  { de: 'Di.', fr: 'Mar.', en: 'Tue.' },
+        'mer.': { de: 'Mi.', fr: 'Mer.', en: 'Wed.' },
+        'mer':  { de: 'Mi.', fr: 'Mer.', en: 'Wed.' }
+      };
+      return clean.replace(/^(jeu\.?|ven\.?|sam\.?|dim\.?|lun\.?|mar\.?|mer\.?)\b/i, (m) => {
+        const key = m.toLowerCase();
+        return (map[key] && map[key][lang]) ? map[key][lang] : m;
+      });
+    }
+
+    function formatAvalanche(rawText, lang) {
+      const normalized = (rawText || '').trim().toLowerCase();
+      if (!normalized || normalized.includes('aucune information') || normalized.includes('keine information') || normalized.includes('no information')) {
+        if (lang === 'de') return "keine Information";
+        if (lang === 'fr') return "aucune information";
+        return "no information";
+      }
+      return rawText.trim();
+    }
+
+    function getAvalancheClass(text) {
+      const t = (text || '').toLowerCase();
+      if (t.includes('sehr gross') || t.includes('very high') || t.includes('5')) return 'level-very-high';
+      if (t.includes('gross') || t.includes('fort') || t.includes('high') || t.includes('4')) return 'level-high';
+      if (t.includes('erheblich') || t.includes('marqué') || t.includes('considerable') || t.includes('3')) return 'level-considerable';
+      if (t.includes('mässig') || t.includes('modéré') || t.includes('moderate') || t.includes('2')) return 'level-moderate';
+      if (t.includes('gering') || t.includes('faible') || t.includes('low') || t.includes('1')) return 'level-low';
+      return '';
+    }
+
+    /* ACTUALISATION AUTOMATIQUE DEPUIS BERGFEX */
+    async function fetchBergfexSnowData() {
+      const bergfexUrl = 'https://www.bergfex.fr/stanton-stchristoph/schneebericht/';
+      const endpoints = [
+        bergfexUrl,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(bergfexUrl)}`
+      ];
+
+      for (const endpoint of endpoints) {
+        try {
+          const response = await fetch(endpoint);
+          if (!response.ok) continue;
+          const html = await response.text();
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const text = (doc.body ? doc.body.innerText || doc.body.textContent : html).replace(/\s+/g, ' ');
+
+          const mountainMatch = text.match(/Montagne\s*\([^)]*\)\s*(\d+)\s*cm/i) || text.match(/Montagne[^0-9]*(\d+)\s*cm/i);
+          const valleyMatch = text.match(/Vallée\s*\([^)]*\)\s*(\d+)\s*cm/i) || text.match(/Vallée[^0-9]*(\d+)\s*cm/i);
+          const lastSnowMatch = text.match(/Dernière chute de neige\s*Région\s*([A-Za-zàéèêëîïôùûüç.]+\s*,?\s*\d{1,2}\.\d{1,2}\.?)/i);
+          const avalancheMatch = text.match(/Niveau d'alerte avalanches\s*(.+?)(?=\s*Service de surveillance des avalanches|\s*Prévisions d'enneigement|$)/i);
+
+          let updated = false;
+          if (mountainMatch) {
+            snowData.mountain = parseInt(mountainMatch[1], 10);
+            updated = true;
+          }
+          if (valleyMatch) {
+            snowData.valley = parseInt(valleyMatch[1], 10);
+            updated = true;
+          }
+          if (lastSnowMatch) {
+            snowData.lastSnowfall = lastSnowMatch[1].trim();
+            updated = true;
+          }
+          if (avalancheMatch) {
+            snowData.avalanche = avalancheMatch[1].trim();
+            updated = true;
+          }
+
+          if (updated) {
+            updateSnowUI(currentLang);
+            break;
+          }
+        } catch (err) {
+          console.error("Erreur actualisation neige Bergfex:", err);
+        }
+      }
+    }
+    fetchBergfexSnowData();
+    setInterval(fetchBergfexSnowData, 1800000);
 
     /* MÉTÉO ST. ANTON EN DIRECT POUR DÉTECTER LA NEIGE EN COURS */
     let stAntonIsSnowing = false;
@@ -793,24 +960,58 @@
     fetchStAntonWeather();
     setInterval(fetchStAntonWeather, 300000);
 
-    /* RENDER DYNAMIQUE DES BADGES DE NEIGE TRILINGUES */
+    /* RENDER DYNAMIQUE DES HAUTEURS DE NEIGE, DERNIÈRE CHUTE & ALERTE AVALANCHES */
     function updateSnowUI(lang = 'de') {
       const sectors = [
-        { id: 'valluga', depth: snowData.valluga },
-        { id: 'galzig', depth: snowData.galzig },
-        { id: 'gampen', depth: snowData.gampen },
-        { id: 'rendl', depth: snowData.rendl },
-        { id: 'kapall', depth: snowData.kapall },
-        { id: 'tal', depth: snowData.tal }
+        { id: 'mountain', depth: snowData.mountain },
+        { id: 'valley', depth: snowData.valley }
       ];
 
       const titleTarget = document.getElementById('snow-title-text');
+      const mountainLblTarget = document.getElementById('lbl-snow-mountain');
+      const valleyLblTarget = document.getElementById('lbl-snow-valley');
+      const lastSnowLblTarget = document.getElementById('lbl-last-snowfall');
+      const lastSnowValTarget = document.getElementById('val-last-snowfall');
+      const avalancheLblTarget = document.getElementById('lbl-avalanche');
+      const avalancheValTarget = document.getElementById('val-avalanche');
       const badgeTargets = sectors.map(s => document.getElementById(`badge-${s.id}`));
 
-      fadeTranslate([titleTarget, ...badgeTargets], () => {
-        if (lang === 'de') titleTarget.textContent = "Schneehöhen – St. Anton am Arlberg";
-        else if (lang === 'fr') titleTarget.textContent = "Hauteurs de neige – St. Anton am Arlberg";
-        else titleTarget.textContent = "Snow Depths – St. Anton am Arlberg";
+      fadeTranslate([
+        titleTarget,
+        mountainLblTarget,
+        valleyLblTarget,
+        lastSnowLblTarget,
+        lastSnowValTarget,
+        avalancheLblTarget,
+        avalancheValTarget,
+        ...badgeTargets
+      ], () => {
+        if (lang === 'de') {
+          titleTarget.textContent = "Schneehöhen – St. Anton am Arlberg";
+          mountainLblTarget.innerHTML = "Berg (Piste)";
+          valleyLblTarget.innerHTML = "Tal St. Anton (Piste)";
+          lastSnowLblTarget.innerHTML = `<i class="fas fa-calendar-day" style="color:#38bdf8;"></i> Letzter Schneefall Region`;
+          avalancheLblTarget.innerHTML = `<i class="fas fa-mountain" style="color:#38bdf8;"></i> Lawinenwarnstufe`;
+        } else if (lang === 'fr') {
+          titleTarget.textContent = "Hauteurs de neige – St. Anton am Arlberg";
+          mountainLblTarget.innerHTML = "Montagne (Piste)";
+          valleyLblTarget.innerHTML = "Vallée St. Anton (Piste)";
+          lastSnowLblTarget.innerHTML = `<i class="fas fa-calendar-day" style="color:#38bdf8;"></i> Dernière chute de neige Région`;
+          avalancheLblTarget.innerHTML = `<i class="fas fa-mountain" style="color:#38bdf8;"></i> Niveau d'alerte avalanches`;
+        } else {
+          titleTarget.textContent = "Snow Depths – St. Anton am Arlberg";
+          mountainLblTarget.innerHTML = "Mountain (Slope)";
+          valleyLblTarget.innerHTML = "St. Anton Valley (Slope)";
+          lastSnowLblTarget.innerHTML = `<i class="fas fa-calendar-day" style="color:#38bdf8;"></i> Last Snowfall Region`;
+          avalancheLblTarget.innerHTML = `<i class="fas fa-mountain" style="color:#38bdf8;"></i> Avalanche Warning Level`;
+        }
+
+        lastSnowValTarget.textContent = formatLastSnowfall(snowData.lastSnowfall, lang);
+
+        const avalancheText = formatAvalanche(snowData.avalanche, lang);
+        avalancheValTarget.textContent = avalancheText;
+        const avalanchePill = document.getElementById('badge-avalanche');
+        avalanchePill.className = `avalanche-pill fade-text ${getAvalancheClass(avalancheText)}`;
 
         sectors.forEach(s => {
           const depthEl = document.getElementById(`depth-${s.id}`);
